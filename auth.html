@@ -45,12 +45,12 @@
             error: params.get('error')
         };
 
-        // 回传给抖音直播页
+        // 严格验证来源
         if (window.opener && !window.opener.closed) {
-            window.opener.postMessage(message, 'https://live.douyin.com');
+            window.opener.postMessage(message, 'https://live.bilibili.com');
         }
         
-        // 延迟关闭，确保消息发出
+        // 安全关闭窗口
         setTimeout(() => {
             window.close();
         }, 1000);
